@@ -222,7 +222,7 @@ function CandidateReview({
           continue;
         }
         const failedLines = (state.log ?? []).filter((l: string) =>
-          /Translation error|skipping|failed/.test(l)
+          /Translation error|Translation rejected|skipping|failed/.test(l)
         );
         // 키가 없으면 다시 눌러도 같다 — 언어 파일은 그대로이니 승인 표시만 커밋하면 된다
         const keyMissing = (state.log ?? []).some((l: string) => l.includes('Translation key missing'));
