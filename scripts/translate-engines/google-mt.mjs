@@ -76,10 +76,10 @@ export async function translate({ strings, locale, from = 'ko' }) {
   const body = {
     contents: strings,
     mimeType: 'text/plain',
-    sourceLanguageCode: from,
+    sourceLanguageCode: TARGET_CODE[from] || from,
     targetLanguageCode: target,
   };
-  // GCP glossary 리소스는 한국어 → 대상 언어로 만들어 둔 것이라 영어 원문에는 걸지 않는다
+  // GCP glossary 리소스는 한국어 → 대상 언어로 만들어 둔 것이라 외국어 원문에는 걸지 않는다
   if (glossaryId && from === 'ko') {
     body.glossaryConfig = {
       glossary: glossaryId.startsWith('projects/')

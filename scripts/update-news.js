@@ -19,32 +19,48 @@ const TRANSLATE_ENGINE = process.env.TRANSLATE_ENGINE || 'openai';
 // cosmetics coverage; these four pairs keep the newsroom on the indigo business.
 const NEWS_COMPANY = '큐티스바이오';
 const NEWS_TOPICS = ['인디고', '염료', '데님', '패션'];
-const KO_EDITION = 'hl=ko&gl=KR&ceid=KR:ko';
-const EN_EDITION = 'hl=en-US&gl=US&ceid=US:en';
-const googleNews = (query, edition) =>
-  `https://news.google.com/rss/search?q=${encodeURIComponent(query)}&${edition}`;
+// 사이트의 7개 언어와 같은 Google 뉴스 언어판. 중국어는 사이트처럼 간체판이다.
+const EDITIONS = {
+  ko: 'hl=ko&gl=KR&ceid=KR:ko',
+  en: 'hl=en-US&gl=US&ceid=US:en',
+  ja: 'hl=ja&gl=JP&ceid=JP:ja',
+  zh: 'hl=zh-CN&gl=CN&ceid=CN:zh-Hans',
+  fr: 'hl=fr&gl=FR&ceid=FR:fr',
+  it: 'hl=it&gl=IT&ceid=IT:it',
+  tr: 'hl=tr&gl=TR&ceid=TR:tr',
+};
+const feed = (label, lang, query) => ({
+  label,
+  lang,
+  url: `https://news.google.com/rss/search?q=${encodeURIComponent(query)}&${EDITIONS[lang]}`,
+});
+const COMPANY_OR_BRAND = '"CutisBio" OR "Cutis Bio" OR "Blugene"';
 
 /*
- * 영어권 기사도 찾는다 (2026-11 추가). 한국판 Google 뉴스만 보면 해외 매체 기사는
- * 하나도 들어오지 않는다. 영어판에서는 회사명과 브랜드명으로 찾는다 — 영어 기사는
- * 회사를 CutisBio 와 Cutis Bio 두 가지로 쓴다. 'Blugene' 만으로 찾으면 같은 이름의
- * 금관 5중주단 기사가 걸려서 인디고 · 염료 · 데님과 짝지었다.
- * 'Blugene' 은 한국판에서도 따로 찾는다 (한국 기사가 브랜드명만 쓸 수 있다).
- * `lang` 은 원문 언어다. 영어 기사를 한국어 목록에 싣는 방법은 아래 koreanizeEnglish 참고.
+ * 해외 기사도 찾는다. 영어판은 2026-11, 나머지 언어판과 '바이오 인디고' 검색은 2026-12 에
+ * 더했다. 영어 기사는 회사를 CutisBio 와 Cutis Bio 두 가지로 쓴다. 영어판에서 'Blugene'
+ * 만으로 찾으면 같은 이름의 금관 5중주단 기사가 걸려서 인디고 · 염료 · 데님과 짝지었다.
+ *
+ * '바이오 인디고' 검색은 회사명 없는 업계 기사(경쟁사 포함)를 가져온다. 회사명이 없으니
+ * 자동으로 실리지 않고 승인 대기 후보로만 간다. 언어판마다 검색어를 실제로 돌려 보고 골랐다
+ * (2026-12-03): 이탈리아어 · 튀르키예어판은 '바이오 인디고'에 해당하는 말로 0건이었고,
+ * 넓힌 검색어는 잡음뿐이었다 — 이탈리아어 '인디고 + 세균 · 발효'는 9건 중 5건이 관광 ·
+ * 광고 기사, 튀르키예어 'indigo' 는 같은 이름의 잡지(İndigo Dergisi) 건강 기사였다.
+ * 그래서 두 언어는 회사 · 브랜드명으로만 찾는다.
+ * `lang` 은 원문 언어다. 외국어 기사를 한국어 목록에 싣는 방법은 아래 koreanizeForeign 참고.
  */
 const FEEDS = [
-  ...NEWS_TOPICS.map((topic) => ({
-    label: `${NEWS_COMPANY} ${topic}`,
-    lang: 'ko',
-    url: googleNews(`${NEWS_COMPANY} ${topic}`, KO_EDITION),
-  })),
-  { label: 'Blugene (ko)', lang: 'ko', url: googleNews('"Blugene"', KO_EDITION) },
-  { label: 'CutisBio (en)', lang: 'en', url: googleNews('"CutisBio" OR "Cutis Bio"', EN_EDITION) },
-  {
-    label: 'Blugene indigo/dye/denim (en)',
-    lang: 'en',
-    url: googleNews('"Blugene" (indigo OR dye OR denim)', EN_EDITION),
-  },
+  ...NEWS_TOPICS.map((topic) => feed(`${NEWS_COMPANY} ${topic}`, 'ko', `${NEWS_COMPANY} ${topic}`)),
+  feed('Blugene (ko)', 'ko', '"Blugene"'),
+  feed('바이오 인디고 (ko)', 'ko', '"바이오 인디고" OR "바이오 기반 인디고"'),
+  feed('CutisBio (en)', 'en', '"CutisBio" OR "Cutis Bio"'),
+  feed('Blugene indigo/dye/denim (en)', 'en', '"Blugene" (indigo OR dye OR denim)'),
+  feed('biobased indigo (en)', 'en', '"biobased indigo" OR "bio-based indigo"'),
+  feed('CutisBio/Blugene/バイオインディゴ (ja)', 'ja', `${COMPANY_OR_BRAND} OR "バイオインディゴ"`),
+  feed('CutisBio/Blugene/生物靛蓝 (zh)', 'zh', `${COMPANY_OR_BRAND} OR "生物靛蓝" OR "生物合成靛蓝"`),
+  feed('CutisBio/Blugene/indigo biosourcé (fr)', 'fr', `${COMPANY_OR_BRAND} OR "indigo biosourcé"`),
+  feed('CutisBio/Blugene (it)', 'it', COMPANY_OR_BRAND),
+  feed('CutisBio/Blugene (tr)', 'tr', COMPANY_OR_BRAND),
 ];
 
 // An article is published automatically only when the company is named in it. Everything
@@ -60,10 +76,12 @@ const FEEDS = [
 //
 // English coverage writes the company as "CutisBio" or "Cutis Bio"; the leading \b keeps
 // "Arcutis Bio…" out. The brand name alone is not enough ("The Blugene Brass Quintet"), so
-// Blugene counts only next to a subject word.
+// Blugene counts only next to a subject word. Subject words cover every edition searched
+// above (indaco, teinture, インディゴ, 靛蓝 …) so the reviewer's on-topic filter works for them.
 const COMPANY_RE = /큐티스바이오|\bcutis\s?bio\b/i;
 const BRAND_RE = /blugene/i;
-const TOPIC_RE = /인디고|염료|데님|염색|indigo|\bdye|denim/i;
+const TOPIC_RE =
+  /인디고|염료|데님|염색|indigo|\bdye|denim|indaco|teinture|tintura|colorant|\bboya|インディゴ|藍染|デニム|染料|染色|靛|牛仔/i;
 const namesCompany = (text) => COMPANY_RE.test(text) || (BRAND_RE.test(text) && TOPIC_RE.test(text));
 // 이름이 비슷한 미국 제약사(Arcutis Biotherapeutics) 기사는 수집 단계에서 버린다
 const ARCUTIS_RE = /아르큐티스|arcutis/i;
@@ -172,15 +190,33 @@ async function loadTranslator() {
   return { engine, glossary };
 }
 
+/*
+ * Google 뉴스는 검색을 몰아서 보내면 429 로 막는다 (2026-12-03 시험 실행: 15건 중 1건).
+ * 검색 사이를 띄우고, 막히면 한 번만 쉬었다가 다시 묻는다.
+ */
+const FEED_GAP_MS = 1500;
+const RETRY_AFTER_429_MS = 30_000;
+const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+async function fetchFeed(url) {
+  try {
+    return await parser.parseURL(url);
+  } catch (err) {
+    if (!/\b429\b/.test(err.message)) throw err;
+    await sleep(RETRY_AFTER_429_MS);
+    return parser.parseURL(url);
+  }
+}
+
 async function updateNews() {
   // Fetch every topic feed. One failing feed must not lose the others, and if all of them
   // fail we simply keep whatever is already published (see the merge step below).
   const rssItems = [];
   let feedFailures = 0;
-  for (const { label, lang, url } of FEEDS) {
+  for (const [index, { label, lang, url }] of FEEDS.entries()) {
+    if (index > 0) await sleep(FEED_GAP_MS);
     try {
-      const feed = await parser.parseURL(url);
-      const items = feed.items || [];
+      const result = await fetchFeed(url);
+      const items = result.items || [];
       console.log(`Fetched "${label}": ${items.length} items`);
       rssItems.push(...items.map((item) => ({ ...item, lang })));
     } catch (err) {
@@ -217,8 +253,8 @@ async function updateNews() {
     const dateStr = pubDate.toISOString().split('T')[0];
 
     // Use the actual rss snippet if available, up to 120 characters to keep it brief.
-    // 영어 기사에는 한국어 안내문을 넣지 않는다 — 요약 자리가 영어 원문으로 남기 때문이다.
-    const fallback = item.lang === 'en' ? '' : "상세 내용은 원문 기사를 확인해 주세요.";
+    // 외국어 기사에는 한국어 안내문을 넣지 않는다 — 요약 자리가 원문 그대로 남기 때문이다.
+    const fallback = item.lang === 'ko' ? "상세 내용은 원문 기사를 확인해 주세요." : '';
     let snippet = item.contentSnippet || item.content || fallback;
     if (snippet.length > 130) {
       snippet = snippet.substring(0, 130) + "...";
@@ -232,8 +268,8 @@ async function updateNews() {
       thumbnailAlt: "News thumbnail",
       link: item.link,
       source,
-      // 영어 기사만 표시한다. 이 단계의 title · summary 는 아직 영어 원문이다.
-      ...(item.lang === 'en' ? { lang: 'en' } : {}),
+      // 외국어 기사만 표시한다. 이 단계의 title · summary 는 아직 원문이다.
+      ...(item.lang !== 'ko' ? { lang: item.lang } : {}),
     });
   }
 
@@ -299,7 +335,12 @@ async function updateNews() {
         .filter((w) => w.length >= 2 && !ORG_STOPWORDS.has(w))
     );
   const ONE_DAY = 24 * 60 * 60 * 1000;
+  // 불용어를 갖춘 언어끼리만 토큰으로 묶는다. 프랑스어 · 이탈리아어 제목은 de · la · di 같은
+  // 말이 겹쳐 다른 기사가 접히고, 일본어 · 중국어 제목은 띄어쓰기가 없어 토큰이 나뉘지 않는다.
+  // 그 언어들은 링크 · 제목 일치로만 중복을 거른다.
+  const TOKENIZED_LANGS = new Set(['ko', 'en']);
   const sameEvent = (a, b) => {
+    if (!TOKENIZED_LANGS.has(a.lang || 'ko') || !TOKENIZED_LANGS.has(b.lang || 'ko')) return false;
     const gap = Math.abs(new Date(a.date) - new Date(b.date));
     if (!(gap <= ONE_DAY)) return false;
     // 이미 실린 영어 기사는 title 이 한국어 번역이다. 번역문에는 '인디고' 처럼 매번 들어가는
@@ -362,7 +403,7 @@ async function updateNews() {
   const candidates = [];
   let approvedCount = 0;
   for (const article of datedArticles) {
-    // 이미 실린 영어 기사는 title 이 한국어 번역이라 영어 원문도 함께 본다
+    // 이미 실린 외국어 기사는 title 이 한국어 번역이라 원문도 함께 본다
     const text = `${article.originalTitle || ''} ${article.title} ${article.summary || ''}`;
     if (namesCompany(text)) {
       finalArticles.push(article);
@@ -420,20 +461,21 @@ async function updateNews() {
   let glossary;
 
   /*
-   * 영어 기사는 한국어 목록(ko.json)에 **한국어로 옮겨** 싣고, 영어 원문은
-   * originalTitle · originalSummary 에 남긴다. 영어 페이지는 번역하지 않고 이 원문을
-   * 그대로 쓴다. 다른 언어는 한국어 기사와 똑같이 한국어에서 옮긴다 (아래 루프).
+   * 외국어 기사는 한국어 목록(ko.json)에 **한국어로 옮겨** 싣고, 원문은
+   * originalTitle · originalSummary 에 남긴다. 원문 언어의 페이지(일본어 기사면 일본어
+   * 페이지)는 번역하지 않고 이 원문을 그대로 쓴다. 다른 언어는 한국어 기사와 똑같이
+   * 한국어에서 옮긴다 (아래 루프).
    *
    * 원문이 지난번과 같으면 지난번 한국어를 다시 쓴다 — 매달 번역 문구가 흔들리면
    * 그 기사의 다른 언어 번역까지 모두 다시 돈다. 번역에 실패한 새 기사는 이번에는
-   * 모든 언어에서 뺀다: 한국어 목록에 영어가 섞이지 않고, 언어별 기사 수도 맞는다.
+   * 모든 언어에서 뺀다: 한국어 목록에 외국어가 섞이지 않고, 언어별 기사 수도 맞는다.
    */
-  const koreanizeEnglish = async () => {
+  const koreanizeForeign = async () => {
     const previousKo = new Map(existingKoArticles.filter((a) => a.link).map((a) => [a.link, a]));
-    const pending = [];
+    const pendingByLang = new Map();
     for (const article of finalArticles) {
-      if (article.lang !== 'en') continue;
-      // 새로 수집한 기사는 title 이 영어 원문이고, 이미 실린 기사는 originalTitle 에 원문이 있다
+      if (!article.lang || article.lang === 'ko') continue;
+      // 새로 수집한 기사는 title 이 원문이고, 이미 실린 기사는 originalTitle 에 원문이 있다
       article.originalTitle = article.originalTitle ?? article.title;
       article.originalSummary = article.originalSummary ?? article.summary ?? '';
       const prev = previousKo.get(article.link);
@@ -445,37 +487,40 @@ async function updateNews() {
         article.title = prev.title;
         article.summary = prev.summary;
       } else {
-        pending.push({ article, prev });
+        if (!pendingByLang.has(article.lang)) pendingByLang.set(article.lang, []);
+        pendingByLang.get(article.lang).push({ article, prev });
       }
     }
-    if (!pending.length) return;
+    if (!pendingByLang.size) return;
 
     if (!engine) ({ engine, glossary } = await loadTranslator());
     const dropped = new Set();
-    for (let i = 0; i < pending.length; i += 10) {
-      const group = pending.slice(i, i + 10);
-      console.log(`Translating ${group.length} English article(s) into Korean...`);
-      const strings = group.flatMap(({ article }) =>
-        article.originalSummary ? [article.originalTitle, article.originalSummary] : [article.originalTitle]
-      );
-      try {
-        const { translations } = await engine.translate({ strings, locale: 'ko', glossary, from: 'en' });
-        let index = 0;
-        for (const { article } of group) {
-          article.title = translations[index++];
-          article.summary = article.originalSummary ? translations[index++] : '';
-        }
-      } catch (e) {
-        console.error('Translation error for English -> ko:', e.message);
-        translationFailed = true;
-        for (const { article, prev } of group) {
-          if (prev) {
-            // 원문이 바뀌었지만 번역에 실패했다 — 지난번 한국어를 그대로 둔다
-            article.title = prev.title;
-            article.summary = prev.summary;
-          } else {
-            console.error(`  -> skipping "${article.originalTitle}" (no Korean translation yet)`);
-            dropped.add(article);
+    for (const [from, pending] of pendingByLang) {
+      for (let i = 0; i < pending.length; i += 10) {
+        const group = pending.slice(i, i + 10);
+        console.log(`Translating ${group.length} ${from} article(s) into Korean...`);
+        const strings = group.flatMap(({ article }) =>
+          article.originalSummary ? [article.originalTitle, article.originalSummary] : [article.originalTitle]
+        );
+        try {
+          const { translations } = await engine.translate({ strings, locale: 'ko', glossary, from });
+          let index = 0;
+          for (const { article } of group) {
+            article.title = translations[index++];
+            article.summary = article.originalSummary ? translations[index++] : '';
+          }
+        } catch (e) {
+          console.error(`Translation error for ${from} -> ko:`, e.message);
+          translationFailed = true;
+          for (const { article, prev } of group) {
+            if (prev) {
+              // 원문이 바뀌었지만 번역에 실패했다 — 지난번 한국어를 그대로 둔다
+              article.title = prev.title;
+              article.summary = prev.summary;
+            } else {
+              console.error(`  -> skipping "${article.originalTitle}" (no Korean translation yet)`);
+              dropped.add(article);
+            }
           }
         }
       }
@@ -486,7 +531,7 @@ async function updateNews() {
       finalArticles.push(...kept);
     }
   };
-  await koreanizeEnglish();
+  await koreanizeForeign();
 
   /*
    * 언어 파일은 모든 언어의 번역이 끝난 뒤 한꺼번에 쓴다.
@@ -542,11 +587,11 @@ async function updateNews() {
       const pending = [];
       for (const article of finalArticles) {
         const prev = existingByLink.get(article.link);
-        // 영어 기사의 영어 페이지는 번역하지 않고 원문을 그대로 싣는다
-        if (article.lang === 'en' && locale === 'en') {
+        // 외국어 기사의 원문 언어 페이지는 번역하지 않고 원문을 그대로 싣는다
+        if (article.lang && article.lang === locale) {
           slots.push(withSource({
             date: article.date,
-            category: CATEGORY_LABELS[article.category]?.en || article.category,
+            category: CATEGORY_LABELS[article.category]?.[locale] || article.category,
             title: article.originalTitle,
             summary: article.originalSummary,
             thumbnailAlt: article.thumbnailAlt,
