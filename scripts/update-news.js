@@ -83,6 +83,11 @@ const BRAND_RE = /blugene/i;
 const TOPIC_RE =
   /인디고|염료|데님|염색|indigo|\bdye|denim|indaco|teinture|tintura|colorant|\bboya|インディゴ|藍染|デニム|染料|染色|靛|牛仔/i;
 const namesCompany = (text) => COMPANY_RE.test(text) || (BRAND_RE.test(text) && TOPIC_RE.test(text));
+// 원문에 없던 '큐티스바이오'가 번역문에 생기면 그 번역은 쓰지 않는다. 지시문의 'CutisBio →
+// 큐티스바이오' 규칙을 모델이 다른 회사 이름에까지 적용한 적이 있다 (2026-12-03: 중국 기사의
+// 道生生物 → 큐티스바이오). 경쟁사 소식이 우리 회사 소식으로 실리는 것을 막는다.
+const inventsCompany = (translated, original) =>
+  /큐티스바이오/.test(translated || '') && !COMPANY_RE.test(original || '');
 // 이름이 비슷한 미국 제약사(Arcutis Biotherapeutics) 기사는 수집 단계에서 버린다
 const ARCUTIS_RE = /아르큐티스|arcutis/i;
 const CANDIDATES_PATH = path.join(__dirname, '../content/news-candidates.json');
@@ -497,9 +502,13 @@ async function updateNews() {
             from,
           });
           group.forEach((c, index) => {
+            if (inventsCompany(translations[index], c.title)) {
+              console.error(`  -> review gloss rejected (company name not in source): "${c.title}"`);
+              return;
+            }
             c.reviewTitleKo = translations[index];
+            glossed++;
           });
-          glossed += group.length;
         } catch (e) {
           console.error(`Review gloss error for ${from} -> ko:`, e.message);
         }
@@ -557,9 +566,23 @@ async function updateNews() {
         try {
           const { translations } = await engine.translate({ strings, locale: 'ko', glossary, from });
           let index = 0;
-          for (const { article } of group) {
-            article.title = translations[index++];
-            article.summary = article.originalSummary ? translations[index++] : '';
+          for (const { article, prev } of group) {
+            const title = translations[index++];
+            const summary = article.originalSummary ? translations[index++] : '';
+            if (inventsCompany(title, article.originalTitle) || inventsCompany(summary, article.originalSummary)) {
+              // 실패로 다룬다 — 지난번 한국어가 있으면 그대로 두고, 없으면 이번에는 싣지 않는다
+              console.error(`Translation rejected for ${from} -> ko (company name not in source): "${article.originalTitle}"`);
+              translationFailed = true;
+              if (prev) {
+                article.title = prev.title;
+                article.summary = prev.summary;
+              } else {
+                dropped.add(article);
+              }
+              continue;
+            }
+            article.title = title;
+            article.summary = summary;
           }
         } catch (e) {
           console.error(`Translation error for ${from} -> ko:`, e.message);

@@ -33,7 +33,7 @@ const denied = () => NextResponse.json({ error: 'not found' }, { status: 404 });
 
 /** 화면에 보여 줄 만한 줄만 남긴다 */
 const isInteresting = (line: string) =>
-  /^(Fetched|Publishing|Updated|Processing|Translation error|Translation key missing|All news searches failed|\s+-> skipping|Done)/.test(line);
+  /^(Fetched|Publishing|Updated|Processing|Translation error|Translation rejected|Translation key missing|All news searches failed|\s+-> skipping|Done)/.test(line);
 
 function snapshot() {
   if (!job) return { running: false, log: [], exitCode: null, seconds: 0 };
