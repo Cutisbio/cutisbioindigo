@@ -37,6 +37,23 @@ jobs:
       - name: Install dependencies
         run: npm ci || (echo "락파일이 어긋나 npm install 로 진행합니다" && npm install)
 
+      # 번역 키가 살아 있는지 먼저 확인한다. 뉴스 갱신은 새로 실을 기사가 있을 때만 번역해서,
+      # 키가 폐기되거나 잔액이 떨어져도 새 기사가 없는 달에는 실행이 성공해 드러나지 않는다.
+      # update-news.js 와 같은 엔드포인트 · 모델에 1토큰짜리 요청을 보내고, 거절되면 이유를 남기고 멈춘다.
+      - name: Check translation key
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+        run: |
+          status=$(curl -sS -o /tmp/openai-check.json -w '%{http_code}' https://api.openai.com/v1/chat/completions \
+            -H "Authorization: Bearer $OPENAI_API_KEY" -H 'Content-Type: application/json' \
+            -d '{"model":"gpt-4o","max_tokens":1,"messages":[{"role":"user","content":"ping"}]}')
+          if [ "$status" != "200" ]; then
+            reason=$(jq -r '.error.code // .error.type // "unknown"' /tmp/openai-check.json)
+            echo "::error title=OpenAI 키 점검 실패::HTTP $status ($reason). Settings → Secrets and variables → Actions 의 OPENAI_API_KEY 를 확인하세요."
+            exit 1
+          fi
+          echo "OPENAI_API_KEY 가 동작합니다 (gpt-4o, HTTP 200)."
+
       # 번역 키는 저장소 시크릿에서 읽는다.
       # Settings → Secrets and variables → Actions → New repository secret
       #   이름: OPENAI_API_KEY

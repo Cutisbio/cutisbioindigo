@@ -273,6 +273,9 @@ node scripts/update-news.js --dry-run
 > 저장소 → Settings → Secrets and variables → Actions → New repository secret →
 > 이름 `OPENAI_API_KEY`. 넣지 않으면 새 기사만 번역되지 않고 그 단계가 실패로 표시됩니다
 > (이미 실린 기사는 그대로 남아 사이트는 깨지지 않습니다).
+> 매달 실행은 맨 먼저 `Check translation key` 단계에서 키가 살아 있는지 OpenAI 에 확인합니다.
+> 키가 폐기되거나 잔액이 없으면 그 자리에서 이유(예: `invalid_api_key`, `insufficient_quota`)를
+> 남기고 멈춥니다. 키를 바꾼 뒤 Actions 탭에서 `Monthly News Update` 를 다시 실행하세요.
 - 이미 실린 기사는 검색 결과에서 사라져도 그대로 남습니다(Google News 는 최근 것만 돌려줍니다).
   빼고 싶은 기사가 있으면 `messages/*.json` 의 `News.articles` 에서 **6개 언어 모두** 지워야 합니다.
 - 자동 수집 기사의 요약은 Google News 가 본문 대신 "제목 + 매체명" 을 주는 탓에
