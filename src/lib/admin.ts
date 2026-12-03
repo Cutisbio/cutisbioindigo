@@ -27,6 +27,12 @@ export type NewsCandidate = {
   link: string;
   approved: boolean;
   onTopic: boolean;
+  /** 매체명 */
+  source?: string;
+  /** 원문 언어. 한국어 기사에는 없다. */
+  lang?: string;
+  /** 외국어 후보 제목의 검토용 한국어 풀이 (update-news.js 가 만든다, 사이트에는 쓰지 않는다) */
+  reviewTitleKo?: string;
 };
 
 export function readJsonArray<T>(file: string): T[] {

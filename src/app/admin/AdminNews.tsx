@@ -12,6 +12,19 @@ type Candidate = {
   link: string;
   approved: boolean;
   onTopic: boolean;
+  source?: string;
+  lang?: string;
+  reviewTitleKo?: string;
+};
+
+/** 외국어 후보에 붙이는 원문 언어 표시 */
+const SOURCE_LANGUAGE: Record<string, string> = {
+  en: '영어',
+  ja: '일본어',
+  zh: '중국어',
+  fr: '프랑스어',
+  it: '이탈리아어',
+  tr: '튀르키예어',
 };
 
 const emptyText = (): LocalizedText =>
@@ -263,6 +276,12 @@ function CandidateReview({
             <div className="min-w-0">
               <div className="flex flex-wrap items-center gap-2 text-xs text-[var(--color-slate-muted)]">
                 <time dateTime={c.date}>{c.date}</time>
+                {c.source && <span>{c.source}</span>}
+                {c.lang && SOURCE_LANGUAGE[c.lang] && (
+                  <span className="rounded-full border border-[color:var(--color-washed)] px-2 py-0.5">
+                    {SOURCE_LANGUAGE[c.lang]} 기사
+                  </span>
+                )}
                 {c.onTopic && (
                   <span className="rounded-full bg-[var(--color-ivory)] px-2 py-0.5 font-semibold text-[var(--color-denim)]">
                     주제 관련
@@ -270,6 +289,11 @@ function CandidateReview({
                 )}
               </div>
               <p className="mt-1 text-sm font-semibold break-keep text-[var(--color-ink)]">{c.title}</p>
+              {c.reviewTitleKo && (
+                <p className="mt-0.5 text-sm break-keep text-[var(--color-slate-muted)]">
+                  한국어 풀이: {c.reviewTitleKo}
+                </p>
+              )}
               <a
                 href={c.link}
                 target="_blank"

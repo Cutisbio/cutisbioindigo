@@ -374,6 +374,10 @@ async function updateNews() {
     if (e.code !== 'ENOENT') console.error('Could not read news-candidates.json:', e.message);
   }
   const approvedByLink = new Map(previousCandidates.map((c) => [c.link, c.approved === true]));
+  // 검토용 한국어 풀이(아래 glossCandidates). 원문 제목이 그대로면 다시 번역하지 않는다.
+  const previousGloss = new Map(
+    previousCandidates.filter((c) => c.reviewTitleKo).map((c) => [c.link, { title: c.title, ko: c.reviewTitleKo }])
+  );
 
   // 이미 실린 기사를 새 검색 결과보다 먼저 넣는다. 같은 사건의 새 기사가 먼저 들어가면
   // 실린 기사가 중복으로 버려지는데, 새 기사는 승인 전 후보라 실리지 않아 승인한 기사가
@@ -384,8 +388,8 @@ async function updateNews() {
   newKoArticles.forEach(pushUnique);
   // 승인을 기다리는 후보도 실린 기사와 같은 이유로 다시 넣는다. 피드에서 밀려난 후보를
   // 여기서 빼면 장부에서 지워져, 사람이 보기도 전에 사라진다 (2026-11 코오롱FnC 2023-09-08 기사).
-  previousCandidates.forEach(({ approved: _approved, onTopic: _onTopic, ...article }) =>
-    pushUnique(article)
+  previousCandidates.forEach(
+    ({ approved: _approved, onTopic: _onTopic, reviewTitleKo: _gloss, ...article }) => pushUnique(article)
   );
   hardcodedNews.forEach(pushUnique);
 
@@ -414,12 +418,14 @@ async function updateNews() {
       finalArticles.push(article);
       approvedCount++;
     }
+    const gloss = previousGloss.get(article.link);
     candidates.push({
       ...article,
       approved,
       // Written for the reviewer: true means it is about indigo/dyeing but the headline
       // names a partner brand instead of CutisBio — usually worth approving.
       onTopic: TOPIC_RE.test(text),
+      ...(gloss && gloss.title === article.title ? { reviewTitleKo: gloss.ko } : {}),
     });
   }
   candidates.sort(
@@ -452,13 +458,59 @@ async function updateNews() {
     return;
   }
 
-  fs.mkdirSync(path.dirname(CANDIDATES_PATH), { recursive: true });
-  fs.writeFileSync(CANDIDATES_PATH, JSON.stringify(candidates, null, 2) + '\n');
-
-  // 번역 엔진은 실제로 쓸 때만 준비한다. 키가 없으면 여기서 멈추고,
+  // 번역 엔진은 실제로 쓸 때만 준비한다. 키가 없으면 기사 번역에서 멈추고,
   // 이미 실린 기사는 그대로 남는다 (한국어가 다른 언어 파일에 새지 않는다).
   let engine;
   let glossary;
+
+  /*
+   * 외국어 후보는 원문 제목으로 쌓여 관리자 화면에서 읽기 어렵다. 검토용으로 제목만 한국어로
+   * 옮겨 `reviewTitleKo` 에 둔다. 사이트에는 쓰지 않는다 — 승인하면 koreanizeForeign 이
+   * 제대로 번역해 싣는다. 풀이는 검토를 돕는 덤이라, 키가 없거나 번역이 실패해도 실행을
+   * 멈추지 않고 다음 실행에서 다시 시도한다.
+   */
+  const glossCandidates = async () => {
+    const needed = candidates.filter(
+      (c) => !c.approved && c.lang && c.lang !== 'ko' && !c.reviewTitleKo && !/[가-힣]/.test(c.title)
+    );
+    if (!needed.length) return;
+    try {
+      if (!engine) ({ engine, glossary } = await loadTranslator());
+    } catch (e) {
+      console.error(`Review glosses skipped: ${e.message}`);
+      return;
+    }
+    const byLang = new Map();
+    for (const c of needed) {
+      if (!byLang.has(c.lang)) byLang.set(c.lang, []);
+      byLang.get(c.lang).push(c);
+    }
+    let glossed = 0;
+    for (const [from, list] of byLang) {
+      for (let i = 0; i < list.length; i += 20) {
+        const group = list.slice(i, i + 20);
+        try {
+          const { translations } = await engine.translate({
+            strings: group.map((c) => c.title),
+            locale: 'ko',
+            glossary,
+            from,
+          });
+          group.forEach((c, index) => {
+            c.reviewTitleKo = translations[index];
+          });
+          glossed += group.length;
+        } catch (e) {
+          console.error(`Review gloss error for ${from} -> ko:`, e.message);
+        }
+      }
+    }
+    console.log(`Glossed ${glossed} candidate title(s) into Korean for review.`);
+  };
+  await glossCandidates();
+
+  fs.mkdirSync(path.dirname(CANDIDATES_PATH), { recursive: true });
+  fs.writeFileSync(CANDIDATES_PATH, JSON.stringify(candidates, null, 2) + '\n');
 
   /*
    * 외국어 기사는 한국어 목록(ko.json)에 **한국어로 옮겨** 싣고, 원문은
