@@ -201,6 +201,19 @@
     "sampleB": "Blugene 2",
     "photoAlt": "石油化学インディゴ、Blugene 1、Blugene 2 で染めたかせ糸を 1回・3回・5回浸染した後、3行3列に並べた写真"
   },
+  "Garments": {
+    "eyebrow": "DYED WITH BLUGENE",
+    "title": "糸から服へ。Blugene がジーンズになりました。",
+    "body": "日本の Japan Blue とトルコの Calik Denim が Blugene で染めて仕立てたジーンズ6本です。濃いインディゴから淡いブルーまで、実際の服に現れる色をそのままお見せします。",
+    "note": "CutisBio 提供の写真です。背景のみを消し、色補正なしで掲載しています。画面によって実際の色と異なって見える場合があります。",
+    "link": "フロントとバックの写真をすべて見る",
+    "front": "フロント",
+    "back": "バック",
+    "originJapan": "日本",
+    "originTurkiye": "トルコ",
+    "frontAlt": "{name} — Blugene で染めたジーンズのフロント",
+    "backAlt": "{name} — Blugene で染めたジーンズのバック"
+  },
   "Printing": {
     "eyebrow": "PRINTED IN BLUE",
     "title": "プリントで広がる表現。",
@@ -831,6 +844,7 @@
       "染色性",
       "堅牢度",
       "カラ―ライブラリ",
+      "ジーンズ",
       "製品群",
       "プリンティング"
     ]

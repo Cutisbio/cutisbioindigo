@@ -201,6 +201,19 @@
     "sampleB": "Blugene 2",
     "photoAlt": "Photo d’écheveaux teints avec de l’indigo pétrochimique, Blugene 1 et Blugene 2 après 1, 3 et 5 bains, disposés sur trois lignes et trois colonnes"
   },
+  "Garments": {
+    "eyebrow": "TEINT AVEC BLUGENE",
+    "title": "Du fil au vêtement : Blugene est devenu jean.",
+    "body": "Six jeans teints avec Blugene et confectionnés par Japan Blue, au Japon, et Calik Denim, en Turquie. De l’indigo profond au bleu clair, nous montrons la couleur telle qu’elle apparaît sur les vêtements finis.",
+    "note": "Photos fournies par CutisBio. Seul l’arrière-plan a été retiré, sans correction des couleurs ; les couleurs peuvent varier selon votre écran.",
+    "link": "Voir toutes les photos, de face et de dos",
+    "front": "Face",
+    "back": "Dos",
+    "originJapan": "Japon",
+    "originTurkiye": "Turquie",
+    "frontAlt": "{name} : jean teint avec Blugene, vu de face",
+    "backAlt": "{name} : jean teint avec Blugene, vu de dos"
+  },
   "Printing": {
     "eyebrow": "PRINTED IN BLUE",
     "title": "L'impression élargit l'expression.",
@@ -830,6 +843,7 @@
       "Aptitude à la teinture",
       "Solidité des couleurs",
       "Nuancier",
+      "Jeans",
       "Gamme de produits",
       "Impression"
     ],

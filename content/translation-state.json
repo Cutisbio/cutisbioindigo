@@ -2940,16 +2940,20 @@
       "tr": "835cf94a4396c127"
     },
     "DyeingPrinting.jumpNav[3]": {
+      "ja": "05e3cf4a063de9b8",
+      "en": "05e3cf4a063de9b8",
+      "zh": "05e3cf4a063de9b8",
+      "tr": "05e3cf4a063de9b8",
+      "fr": "05e3cf4a063de9b8",
+      "it": "05e3cf4a063de9b8"
+    },
+    "DyeingPrinting.jumpNav[4]": {
       "ja": "b0ead2fb0154e925",
       "en": "b0ead2fb0154e925",
       "zh": "b0ead2fb0154e925",
-      "tr": "b0ead2fb0154e925"
-    },
-    "DyeingPrinting.jumpNav[4]": {
-      "ja": "cf8f3718f75def67",
-      "en": "cf8f3718f75def67",
-      "zh": "cf8f3718f75def67",
-      "tr": "cf8f3718f75def67"
+      "tr": "b0ead2fb0154e925",
+      "fr": "b0ead2fb0154e925",
+      "it": "b0ead2fb0154e925"
     },
     "News.title": {
       "ja": "54c51f0ee2a4180a",
@@ -5454,6 +5458,102 @@
       "it": "e113d7ccff62d76f",
       "zh": "e113d7ccff62d76f",
       "tr": "e113d7ccff62d76f"
+    },
+    "Garments.eyebrow": {
+      "ja": "7f96c14aea78f642",
+      "en": "7f96c14aea78f642",
+      "fr": "7f96c14aea78f642",
+      "it": "7f96c14aea78f642",
+      "zh": "7f96c14aea78f642",
+      "tr": "7f96c14aea78f642"
+    },
+    "Garments.title": {
+      "ja": "4800966c82a50411",
+      "en": "4800966c82a50411",
+      "fr": "4800966c82a50411",
+      "it": "4800966c82a50411",
+      "zh": "4800966c82a50411",
+      "tr": "4800966c82a50411"
+    },
+    "Garments.body": {
+      "ja": "cd5393a1eb81e6da",
+      "en": "cd5393a1eb81e6da",
+      "fr": "cd5393a1eb81e6da",
+      "it": "cd5393a1eb81e6da",
+      "zh": "cd5393a1eb81e6da",
+      "tr": "cd5393a1eb81e6da"
+    },
+    "Garments.note": {
+      "ja": "f74ce16f19fc4dd2",
+      "en": "f74ce16f19fc4dd2",
+      "fr": "f74ce16f19fc4dd2",
+      "it": "f74ce16f19fc4dd2",
+      "zh": "f74ce16f19fc4dd2",
+      "tr": "f74ce16f19fc4dd2"
+    },
+    "Garments.link": {
+      "ja": "4a51429c6810dde1",
+      "en": "4a51429c6810dde1",
+      "fr": "4a51429c6810dde1",
+      "it": "4a51429c6810dde1",
+      "zh": "4a51429c6810dde1",
+      "tr": "4a51429c6810dde1"
+    },
+    "Garments.front": {
+      "ja": "f49777be462b9d1b",
+      "en": "f49777be462b9d1b",
+      "fr": "f49777be462b9d1b",
+      "it": "f49777be462b9d1b",
+      "zh": "f49777be462b9d1b",
+      "tr": "f49777be462b9d1b"
+    },
+    "Garments.back": {
+      "ja": "4c1fa6a73a5c5f3f",
+      "en": "4c1fa6a73a5c5f3f",
+      "fr": "4c1fa6a73a5c5f3f",
+      "it": "4c1fa6a73a5c5f3f",
+      "zh": "4c1fa6a73a5c5f3f",
+      "tr": "4c1fa6a73a5c5f3f"
+    },
+    "Garments.originJapan": {
+      "ja": "da6b9174cdf15e47",
+      "en": "da6b9174cdf15e47",
+      "fr": "da6b9174cdf15e47",
+      "it": "da6b9174cdf15e47",
+      "zh": "da6b9174cdf15e47",
+      "tr": "da6b9174cdf15e47"
+    },
+    "Garments.originTurkiye": {
+      "ja": "484b67c3192f9078",
+      "en": "484b67c3192f9078",
+      "fr": "484b67c3192f9078",
+      "it": "484b67c3192f9078",
+      "zh": "484b67c3192f9078",
+      "tr": "484b67c3192f9078"
+    },
+    "Garments.frontAlt": {
+      "ja": "2329fc3ef47735e5",
+      "en": "2329fc3ef47735e5",
+      "fr": "2329fc3ef47735e5",
+      "it": "2329fc3ef47735e5",
+      "zh": "2329fc3ef47735e5",
+      "tr": "2329fc3ef47735e5"
+    },
+    "Garments.backAlt": {
+      "ja": "f38ceef53d2d3b6f",
+      "en": "f38ceef53d2d3b6f",
+      "fr": "f38ceef53d2d3b6f",
+      "it": "f38ceef53d2d3b6f",
+      "zh": "f38ceef53d2d3b6f",
+      "tr": "f38ceef53d2d3b6f"
+    },
+    "DyeingPrinting.jumpNav[5]": {
+      "ja": "cf8f3718f75def67",
+      "en": "cf8f3718f75def67",
+      "fr": "cf8f3718f75def67",
+      "it": "cf8f3718f75def67",
+      "zh": "cf8f3718f75def67",
+      "tr": "cf8f3718f75def67"
     }
   }
 }

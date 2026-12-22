@@ -201,6 +201,19 @@
     "sampleB": "Blugene 2",
     "photoAlt": "Foto di matasse tinte con indaco petrolchimico, Blugene 1 e Blugene 2 dopo 1, 3 e 5 immersioni, disposte su tre righe e tre colonne"
   },
+  "Garments": {
+    "eyebrow": "TINTO CON BLUGENE",
+    "title": "Dal filato al capo: Blugene è diventato jeans.",
+    "body": "Sei paia di jeans tinti con Blugene e realizzati da Japan Blue, in Giappone, e Calik Denim, in Turchia. Dall’indaco profondo all’azzurro chiaro, mostriamo il colore così come appare sui capi finiti.",
+    "note": "Foto fornite da CutisBio. È stato rimosso solo lo sfondo, senza correzione del colore; i colori possono apparire diversi a seconda dello schermo.",
+    "link": "Vedi tutte le foto, davanti e dietro",
+    "front": "Davanti",
+    "back": "Dietro",
+    "originJapan": "Giappone",
+    "originTurkiye": "Turchia",
+    "frontAlt": "{name}: jeans tinti con Blugene, vista frontale",
+    "backAlt": "{name}: jeans tinti con Blugene, vista posteriore"
+  },
   "Printing": {
     "eyebrow": "PRINTED IN BLUE",
     "title": "La stampa amplia l'espressione.",
@@ -830,6 +843,7 @@
       "Tingibilità",
       "Solidità del colore",
       "Libreria delle tonalità",
+      "Jeans",
       "Gamma di prodotti",
       "Stampa"
     ],

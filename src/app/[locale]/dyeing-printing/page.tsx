@@ -7,6 +7,7 @@ import FabricComparison from '@/components/blugene/FabricComparison';
 import FastnessTables from '@/components/blugene/FastnessTables';
 import ShadeLibrary from '@/components/blugene/ShadeLibrary';
 import DyeingCycles from '@/components/blugene/DyeingCycles';
+import GarmentRail from '@/components/blugene/GarmentRail';
 import ProductFormats from '@/components/blugene/ProductFormats';
 import PrintingGallery from '@/components/blugene/PrintingGallery';
 import { LOCALES, buildPageMetadata } from '@/data/blugene/site';
@@ -58,13 +59,13 @@ export default async function DyeingPrintingPage({
                 size="hero"
               />
               {/* 이 페이지는 11,000px 이 넘는데 앵커 다섯 개가 정의만 되어 있고 링크가 없었다.
-                  장식이 아니라 이동 수단이라 히어로 바로 아래에 둔다. */}
+                  장식이 아니라 이동 수단이라 히어로 바로 아래에 둔다. 2026-12-22 청바지(garments)를 더해 여섯 개다. */}
               <nav aria-label={t('jumpNavLabel')} className="mt-10">
                 <ul className="-mx-1 flex flex-wrap gap-2">
                   {(t.raw('jumpNav') as string[]).map((label, index) => (
                     <li key={label}>
                       <a
-                        href={`#${['dyeability', 'colorfastness', 'shades', 'products', 'printing'][index]}`}
+                        href={`#${['dyeability', 'colorfastness', 'shades', 'garments', 'products', 'printing'][index]}`}
                         className="inline-block rounded-full border border-[color:var(--color-washed)] bg-white px-4 py-1.5 text-sm font-semibold break-keep text-[var(--color-indigo-deep)] transition-colors hover:border-[var(--color-denim)] hover:text-[var(--color-denim)]"
                       >
                         {label}
@@ -117,15 +118,24 @@ export default async function DyeingPrintingPage({
         </div>
       </section>
 
+      {/* Blugene 으로 만든 청바지 — 2026-12-22 고객 요청. Japan Blue · Calik Denim 여섯 벌의 앞 · 뒤 열두 장.
+          색을 고르는 색상 라이브러리 바로 뒤에 그 색이 실제 옷이 된 모습을 둔다. 배경이 빠진 사진이라 아이보리 바탕에 올린다.
+          이 섹션이 끼면서 뒤의 제품군 · 프린팅은 바탕색을 서로 바꿨다. */}
+      <section id="garments" className="w-full bg-[var(--color-ivory)] scroll-mt-24">
+        <div className="mx-auto max-w-[1280px] px-4 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-24">
+          <GarmentRail views="both" />
+        </div>
+      </section>
+
       {/* 제품군 */}
-      <section id="products" className="w-full bg-[var(--color-ivory)] scroll-mt-24">
+      <section id="products" className="w-full bg-white scroll-mt-24">
         <div className="mx-auto max-w-[1280px] px-4 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-24">
           <ProductFormats variant="bare" />
         </div>
       </section>
 
       {/* 프린팅 */}
-      <section id="printing" className="w-full bg-white scroll-mt-24">
+      <section id="printing" className="w-full bg-[var(--color-ivory)] scroll-mt-24">
         <div className="mx-auto max-w-[1280px] px-4 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-24">
           <PrintingGallery />
           <Link

@@ -10,6 +10,7 @@ import ImpurityEvidence from '@/components/blugene/ImpurityEvidence';
 import ScienceSection from '@/components/blugene/ScienceSection';
 import EnvironmentSection from '@/components/blugene/EnvironmentSection';
 import DyeingCycles from '@/components/blugene/DyeingCycles';
+import GarmentRail from '@/components/blugene/GarmentRail';
 import ProductFormats from '@/components/blugene/ProductFormats';
 import CertificationLibrary from '@/components/blugene/CertificationLibrary';
 import SectionHeading from '@/components/blugene/SectionHeading';
@@ -133,13 +134,23 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
         </div>
       </section>
 
+      {/* 06-b. Blugene 으로 만든 청바지 — 2026-12-22 고객 요청(Japan Blue · Calik Denim 이 Blugene 으로 염색해 만든 청바지 사진).
+          앞의 06 이 실타래라 바로 뒤에 옷을 둔다 — 실에서 옷으로. 배경이 빠진 사진이라 아이보리 바탕에 그대로 올리고
+          앞면 여섯 장만 한 줄에 둔다. 앞 · 뒤 열두 장은 /dyeing-printing#garments 에 있다.
+          이 섹션이 끼면서 뒤의 08 · 08-b 는 바탕색을 서로 바꿨다(흰 → 아이보리 → 흰 → 아이보리 순서를 지킨다). */}
+      <section className="w-full bg-[var(--color-ivory)]">
+        <div className="mx-auto max-w-[1280px] px-4 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-28">
+          <GarmentRail views="front" cta />
+        </div>
+      </section>
+
       {/* 07. 당신만의 파랑(ShadeLibrary)은 2026-10-05 고객 요청으로 홈에서 뺐다 — 「카탈로그 농도별 견본」 격자를 빼고 나면
           제목만 남기 때문이다(인디루빈 비교는 2026-09-29 에 이미 뺐다). /dyeing-printing 에는 남아 있다. */}
 
-      {/* 08. 원본으로 확인하는 신뢰 — 앞의 06(발색 비교)이 흰 바탕이라 아이보리로 받는다 — 07 은 2026-10-05 에 뺐다
+      {/* 08. 원본으로 확인하는 신뢰 — 앞의 06-b(청바지)가 아이보리라 흰 바탕으로 받는다 — 07 은 2026-10-05 에 뺐다
           (2026-09-09 홈의 프린팅 섹션을 뺐다. 같은 내용이 /dyeing-printing 에 있다)
           (2026-09-11 인증 카드는 인증 마크 · 인증명 · 원본 이미지만 남긴다. 상세와 읽는 조건은 /data-certifications 에 있다) */}
-      <section className="w-full bg-[var(--color-ivory)]">
+      <section className="w-full bg-white">
         <div className="mx-auto max-w-[1280px] px-4 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-28">
           <SectionHeading eyebrow={t('eyebrow')} title={t('title')} body={t('body')} size="hero" />
           <div className="mt-12">
@@ -156,9 +167,9 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
       </section>
 
       {/* 08-b. 분말과 프린팅 잉크 — 2026-10-06 고객 요청으로 02 에서 여기(맨 아래, 문의 CTA 바로 앞)로 옮겼다.
-          앞의 08(인증)이 아이보리라 흰 바탕으로 받는다. 카드는 테두리가 있어 흰 바탕에서도 구분된다.
+          앞의 08(인증)이 흰 바탕이라 아이보리로 받는다(2026-12-22, 06-b 가 끼면서 08 과 바탕색을 바꿨다).
           「염색 횟수에 따른 발색 비교」 도판은 2026-09-29 고객 요청으로 이 블록에서 뺐고, 2026-10-06 부터 06 섹션에 사례 1만 둔다. */}
-      <section className="w-full bg-white">
+      <section className="w-full bg-[var(--color-ivory)]">
         <div className="mx-auto max-w-[1280px] px-4 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-28">
           <ProductFormats variant="bare" />
         </div>

@@ -480,5 +480,77 @@
     "width": 540,
     "height": 633,
     "bytes": 28252
+  },
+  "/blugene/garments/calik-denim-01-front.webp": {
+    "source": "고객 제공 — 2026-12-22 채팅 첨부 Denim_Photos.pdf 2쪽 「Calik Denim 01」의 앞쪽 사진. 쪽을 300dpi · 투명 바탕으로 그려 PDF 의 오려내기 경로 그대로 배경을 뺀 뒤, 높이 1100px 로 줄여 WebP q90 로 저장(색 무변환, 집게 · 종이 태그 그대로). 방법은 scripts/build-garment-photos.py. 홈 · 염색성능 페이지의 「Blugene 으로 만든 청바지」(GarmentRail)",
+    "width": 460,
+    "height": 1100,
+    "bytes": 175096
+  },
+  "/blugene/garments/calik-denim-01-back.webp": {
+    "source": "고객 제공 — 2026-12-22 채팅 첨부 Denim_Photos.pdf 2쪽 「Calik Denim 01」의 뒤쪽 사진. 쪽을 300dpi · 투명 바탕으로 그려 PDF 의 오려내기 경로 그대로 배경을 뺀 뒤, 높이 1100px 로 줄여 WebP q90 로 저장(색 무변환, 집게 · 종이 태그 그대로). 방법은 scripts/build-garment-photos.py. 홈 · 염색성능 페이지의 「Blugene 으로 만든 청바지」(GarmentRail)",
+    "width": 477,
+    "height": 1100,
+    "bytes": 185022
+  },
+  "/blugene/garments/calik-denim-02-front.webp": {
+    "source": "고객 제공 — 2026-12-22 채팅 첨부 Denim_Photos.pdf 3쪽 「Calik Denim 02」의 앞쪽 사진. 쪽을 300dpi · 투명 바탕으로 그려 PDF 의 오려내기 경로 그대로 배경을 뺀 뒤, 높이 1100px 로 줄여 WebP q90 로 저장(색 무변환, 집게 · 종이 태그 그대로). 방법은 scripts/build-garment-photos.py. 홈 · 염색성능 페이지의 「Blugene 으로 만든 청바지」(GarmentRail)",
+    "width": 487,
+    "height": 1100,
+    "bytes": 188666
+  },
+  "/blugene/garments/calik-denim-02-back.webp": {
+    "source": "고객 제공 — 2026-12-22 채팅 첨부 Denim_Photos.pdf 3쪽 「Calik Denim 02」의 뒤쪽 사진. 쪽을 300dpi · 투명 바탕으로 그려 PDF 의 오려내기 경로 그대로 배경을 뺀 뒤, 높이 1100px 로 줄여 WebP q90 로 저장(색 무변환, 집게 · 종이 태그 그대로). 방법은 scripts/build-garment-photos.py. 홈 · 염색성능 페이지의 「Blugene 으로 만든 청바지」(GarmentRail)",
+    "width": 509,
+    "height": 1100,
+    "bytes": 195148
+  },
+  "/blugene/garments/calik-denim-03-front.webp": {
+    "source": "고객 제공 — 2026-12-22 채팅 첨부 Denim_Photos.pdf 4쪽 「Calik Denim 03」의 앞쪽 사진. 쪽을 300dpi · 투명 바탕으로 그려 PDF 의 오려내기 경로 그대로 배경을 뺀 뒤, 높이 1100px 로 줄여 WebP q90 로 저장(색 무변환, 집게 · 종이 태그 그대로). 방법은 scripts/build-garment-photos.py. 홈 · 염색성능 페이지의 「Blugene 으로 만든 청바지」(GarmentRail)",
+    "width": 467,
+    "height": 1100,
+    "bytes": 178500
+  },
+  "/blugene/garments/calik-denim-03-back.webp": {
+    "source": "고객 제공 — 2026-12-22 채팅 첨부 Denim_Photos.pdf 4쪽 「Calik Denim 03」의 뒤쪽 사진. 쪽을 300dpi · 투명 바탕으로 그려 PDF 의 오려내기 경로 그대로 배경을 뺀 뒤, 높이 1100px 로 줄여 WebP q90 로 저장(색 무변환, 집게 · 종이 태그 그대로). 방법은 scripts/build-garment-photos.py. 홈 · 염색성능 페이지의 「Blugene 으로 만든 청바지」(GarmentRail)",
+    "width": 458,
+    "height": 1100,
+    "bytes": 183416
+  },
+  "/blugene/garments/japan-blue-01-front.webp": {
+    "source": "고객 제공 — 2026-12-22 채팅 첨부 Denim_Photos.pdf 5쪽 「Japan Blue 01」의 앞쪽 사진. 쪽을 300dpi · 투명 바탕으로 그려 PDF 의 오려내기 경로 그대로 배경을 뺀 뒤, 높이 1100px 로 줄여 WebP q90 로 저장(색 무변환, 집게 · 종이 태그 그대로). 방법은 scripts/build-garment-photos.py. 홈 · 염색성능 페이지의 「Blugene 으로 만든 청바지」(GarmentRail)",
+    "width": 570,
+    "height": 1100,
+    "bytes": 157708
+  },
+  "/blugene/garments/japan-blue-01-back.webp": {
+    "source": "고객 제공 — 2026-12-22 채팅 첨부 Denim_Photos.pdf 5쪽 「Japan Blue 01」의 뒤쪽 사진. 쪽을 300dpi · 투명 바탕으로 그려 PDF 의 오려내기 경로 그대로 배경을 뺀 뒤, 높이 1100px 로 줄여 WebP q90 로 저장(색 무변환, 집게 · 종이 태그 그대로). 방법은 scripts/build-garment-photos.py. 홈 · 염색성능 페이지의 「Blugene 으로 만든 청바지」(GarmentRail)",
+    "width": 547,
+    "height": 1100,
+    "bytes": 157138
+  },
+  "/blugene/garments/japan-blue-02-front.webp": {
+    "source": "고객 제공 — 2026-12-22 채팅 첨부 Denim_Photos.pdf 6쪽 「Japan Blue 02」의 앞쪽 사진. 쪽을 300dpi · 투명 바탕으로 그려 PDF 의 오려내기 경로 그대로 배경을 뺀 뒤, 높이 1100px 로 줄여 WebP q90 로 저장(색 무변환, 집게 · 종이 태그 그대로). 방법은 scripts/build-garment-photos.py. 홈 · 염색성능 페이지의 「Blugene 으로 만든 청바지」(GarmentRail)",
+    "width": 512,
+    "height": 1100,
+    "bytes": 192158
+  },
+  "/blugene/garments/japan-blue-02-back.webp": {
+    "source": "고객 제공 — 2026-12-22 채팅 첨부 Denim_Photos.pdf 6쪽 「Japan Blue 02」의 뒤쪽 사진. 쪽을 300dpi · 투명 바탕으로 그려 PDF 의 오려내기 경로 그대로 배경을 뺀 뒤, 높이 1100px 로 줄여 WebP q90 로 저장(색 무변환, 집게 · 종이 태그 그대로). 방법은 scripts/build-garment-photos.py. 홈 · 염색성능 페이지의 「Blugene 으로 만든 청바지」(GarmentRail)",
+    "width": 491,
+    "height": 1100,
+    "bytes": 188252
+  },
+  "/blugene/garments/japan-blue-03-front.webp": {
+    "source": "고객 제공 — 2026-12-22 채팅 첨부 Denim_Photos.pdf 7쪽 「Japan Blue 03」의 앞쪽 사진. 쪽을 300dpi · 투명 바탕으로 그려 PDF 의 오려내기 경로 그대로 배경을 뺀 뒤, 높이 1100px 로 줄여 WebP q90 로 저장(색 무변환, 집게 · 종이 태그 그대로). 방법은 scripts/build-garment-photos.py. 홈 · 염색성능 페이지의 「Blugene 으로 만든 청바지」(GarmentRail)",
+    "width": 527,
+    "height": 1100,
+    "bytes": 192342
+  },
+  "/blugene/garments/japan-blue-03-back.webp": {
+    "source": "고객 제공 — 2026-12-22 채팅 첨부 Denim_Photos.pdf 7쪽 「Japan Blue 03」의 뒤쪽 사진. 쪽을 300dpi · 투명 바탕으로 그려 PDF 의 오려내기 경로 그대로 배경을 뺀 뒤, 높이 1100px 로 줄여 WebP q90 로 저장(색 무변환, 집게 · 종이 태그 그대로). 방법은 scripts/build-garment-photos.py. 홈 · 염색성능 페이지의 「Blugene 으로 만든 청바지」(GarmentRail)",
+    "width": 484,
+    "height": 1100,
+    "bytes": 180348
   }
 }
