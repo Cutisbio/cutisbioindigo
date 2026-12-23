@@ -24,6 +24,8 @@ import { BRAND } from '@/data/blugene/site';
 const SCALE = {
   sm: 'text-xl sm:text-2xl',
   md: 'text-[1.75rem] sm:text-[2rem]',
+  // md 와 같고, 360px 미만에서만 한 단계 작다 — 언어 선택기 · 메뉴 버튼과 한 줄에 들어가야 한다(Header.tsx)
+  header: 'text-[1.75rem] max-[360px]:text-[1.5rem] sm:text-[2rem]',
   lg: 'text-4xl sm:text-5xl',
 } as const;
 
@@ -33,7 +35,7 @@ export default function Wordmark({
   href = '/',
   label,
 }: {
-  size?: 'sm' | 'md' | 'lg';
+  size?: keyof typeof SCALE;
   tone?: 'ink' | 'inverse';
   href?: string | null;
   label?: string;
