@@ -27,10 +27,11 @@ export type HeadingSize = keyof typeof HEADING_SIZE;
  * 문자열 제목에만 적용한다. 이미 ReactNode 로 조립된 제목(브랜드 페이지의 <keep>)은 그대로 두므로,
  * 제목을 span 으로 감싸 넘기는 쪽(ImpurityEvidence)과 뉴스 목록의 기사 제목은 안에서 직접 부른다.
  * 띄어쓰기가 없는 중국어 · 일본어 제목은 바뀌지 않는다. 모바일에서는 묶지 않는다 — 두 단어가 폭을 넘칠 수 있다.
+ * 줄바꿈 없는 띄어쓰기(U+00A0, 프랑스어의 : ; ? ! 앞)에서는 자르지 않는다. \s 로 자르면 일반 띄어쓰기로 바뀌어 콜론이 줄 첫머리로 떨어진다.
  */
 export function keepLastWords(title: ReactNode): ReactNode {
   if (typeof title !== 'string') return title;
-  const words = title.trim().split(/\s+/);
+  const words = title.trim().split(/[^\S\u00a0]+/);
   if (words.length < 3) return title;
   return (
     <>

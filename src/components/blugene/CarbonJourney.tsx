@@ -380,7 +380,8 @@ export default async function CarbonJourney() {
           <PartHeading eyebrow={c.journey.eyebrow} title={c.journey.title} body={c.journey.body} />
           <p className="mt-4 text-sm leading-relaxed break-keep text-[var(--color-slate-muted)]">
             {c.journey.guide}{' '}
-            <span className="font-semibold whitespace-nowrap text-[var(--color-denim)]">{c.journey.order}</span>
+            {/* inline-block — 한 줄에 들어가면 한 덩어리로 두고, 좁은 화면에서 넘칠 때만 줄을 바꾼다 */}
+            <span className="inline-block font-semibold text-[var(--color-denim)]">{c.journey.order}</span>
           </p>
 
           <div className="mt-8 flex flex-col gap-6">
