@@ -201,6 +201,19 @@
     "sampleB": "Blugene 2",
     "photoAlt": "Photo of skeins dyed with petrochemical indigo, Blugene 1 and Blugene 2 after 1, 3 and 5 dips, laid out in three rows and three columns"
   },
+  "Garments": {
+    "eyebrow": "DYED WITH BLUGENE",
+    "title": "From yarn to garment: Blugene is now in jeans.",
+    "body": "Six pairs of jeans dyed with Blugene and made by Japan Blue in Japan and Calik Denim in Türkiye. From deep indigo to pale blue, we show the colour as it appears on the finished garments.",
+    "note": "Photos provided by CutisBio. Only the background was removed and no colour correction was applied; colours may look different depending on your screen.",
+    "link": "See all front and back photos",
+    "front": "Front",
+    "back": "Back",
+    "originJapan": "Japan",
+    "originTurkiye": "Türkiye",
+    "frontAlt": "{name}: front of jeans dyed with Blugene",
+    "backAlt": "{name}: back of jeans dyed with Blugene"
+  },
   "Printing": {
     "eyebrow": "PRINTED IN BLUE",
     "title": "Printing widens what color can say.",
@@ -831,6 +844,7 @@
       "Dyeing properties",
       "Colorfastness",
       "Color library",
+      "Jeans",
       "Product group",
       "Printing"
     ]

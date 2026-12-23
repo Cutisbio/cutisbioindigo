@@ -201,6 +201,19 @@
     "sampleB": "Blugene 2",
     "photoAlt": "석유화학 인디고, Blugene 1, Blugene 2 로 염색한 실타래를 1회 · 3회 · 5회 침염한 뒤 3행 3열로 나란히 놓은 사진"
   },
+  "Garments": {
+    "eyebrow": "DYED WITH BLUGENE",
+    "title": "실에서 옷으로, Blugene이 청바지가 되었습니다.",
+    "body": "일본의 Japan Blue와 튀르키예의 Calik Denim이 Blugene으로 염색해 만든 청바지 여섯 벌입니다. 짙은 인디고부터 옅은 블루까지, 실제 옷에 나타난 색을 보여 드립니다.",
+    "note": "큐티스바이오 제공 사진입니다. 배경만 지우고 색보정 없이 실었으며, 화면에 따라 실제 색과 다르게 보일 수 있습니다.",
+    "link": "앞 · 뒤 사진 모두 보기",
+    "front": "앞면",
+    "back": "뒷면",
+    "originJapan": "일본",
+    "originTurkiye": "튀르키예",
+    "frontAlt": "{name} — Blugene으로 염색한 청바지의 앞면",
+    "backAlt": "{name} — Blugene으로 염색한 청바지의 뒷면"
+  },
   "Printing": {
     "eyebrow": "PRINTED IN BLUE",
     "title": "프린팅으로 넓어지는 표현.",
@@ -830,6 +843,7 @@
       "염색성",
       "견뢰도",
       "색상 라이브러리",
+      "청바지",
       "제품군",
       "프린팅"
     ],
