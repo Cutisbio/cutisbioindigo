@@ -130,10 +130,11 @@ export default async function ImpurityEvidence() {
                 </div>
                 <div className="flex gap-2">
                   <dt className="shrink-0 font-medium">{tHub('tableReport')}</dt>
-                  <dd>
+                  {/* 좁은 화면에서는 날짜가 다음 줄로 내려간다 — 붙여 두면 라틴 문자 언어의 360~390px 화면에서 홈이 옆으로 밀린다 */}
+                  <dd className="flex flex-wrap gap-x-2">
                     {anilineTest.reportNumber}
-                    <span className="ml-2 whitespace-nowrap">
-                      ({tHub('tableReportDate')} {anilineTest.reportDate})
+                    <span>
+                      ({tHub('tableReportDate')} <span className="whitespace-nowrap">{anilineTest.reportDate})</span>
                     </span>
                   </dd>
                 </div>
