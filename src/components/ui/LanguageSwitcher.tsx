@@ -47,7 +47,7 @@ export default function LanguageSwitcher() {
     >
       <svg
         aria-hidden="true"
-        className="h-4 w-4 shrink-0 opacity-70"
+        className="h-4 w-4 shrink-0 opacity-70 max-[360px]:hidden"
         viewBox="0 0 24 24"
         fill="none"
         stroke="currentColor"

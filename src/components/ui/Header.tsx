@@ -16,6 +16,10 @@ import { PRIMARY_NAV } from '@/data/blugene/site';
  * 가로 메뉴는 xl(1280px) 이상에서만 편다. 메뉴가 5개이고 언어별 라벨 길이가 달라
  * (영어 About CutisBio / 튀르키예어 CutisBio hakkında 등) 1024px 에서는 넘쳤다.
  * 그 아래 폭에서는 햄버거 메뉴로 같은 항목을 모두 노출한다.
+ *
+ * 로고 · 언어 선택기 · 메뉴 버튼을 원래 크기로 한 줄에 놓으려면 약 358px 이 필요하다. 360px 미만
+ * (320px 휴대폰)에서만 로고 글자와 사이 간격을 줄이고 언어 선택기의 지구본을 숨긴다.
+ * 언어 선택기와 메뉴 버튼의 누르는 영역은 줄이지 않는다.
  */
 export default function Header() {
   const t = useTranslations('Nav');
@@ -54,9 +58,9 @@ export default function Header() {
     >
       <nav
         aria-label={t('menu')}
-        className="mx-auto flex h-[var(--header-h)] max-w-[1280px] items-center justify-between gap-4 px-4 sm:px-6 lg:px-8"
+        className="mx-auto flex h-[var(--header-h)] max-w-[1280px] items-center justify-between gap-4 px-4 max-[360px]:gap-2 sm:px-6 lg:px-8"
       >
-        <Wordmark size="md" label={t('homeAria')} />
+        <Wordmark size="header" label={t('homeAria')} />
 
         {/* 데스크톱 메뉴 */}
         <ul className="hidden items-center gap-6 xl:flex">
