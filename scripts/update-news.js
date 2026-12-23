@@ -617,6 +617,7 @@ async function updateNews() {
    * 바뀌지 않는다. 승인 표시가 든 후보 장부는 위에서 이미 저장했다.
    */
   const outputs = [];
+  const { fixSpacing } = await import('./translate-lib.mjs');
 
   // Update logic for all locales
   for (const locale of locales) {
@@ -662,13 +663,13 @@ async function updateNews() {
       const pending = [];
       for (const article of finalArticles) {
         const prev = existingByLink.get(article.link);
-        // 외국어 기사의 원문 언어 페이지는 번역하지 않고 원문을 그대로 싣는다
+        // 외국어 기사의 원문 언어 페이지는 번역하지 않고 원문을 그대로 싣는다 (띄어쓰기 종류만 맞춘다)
         if (article.lang && article.lang === locale) {
           slots.push(withSource({
             date: article.date,
             category: CATEGORY_LABELS[article.category]?.[locale] || article.category,
-            title: article.originalTitle,
-            summary: article.originalSummary,
+            title: fixSpacing(article.originalTitle, locale),
+            summary: fixSpacing(article.originalSummary, locale),
             thumbnailAlt: article.thumbnailAlt,
             link: article.link,
             sourceTitle: article.title,

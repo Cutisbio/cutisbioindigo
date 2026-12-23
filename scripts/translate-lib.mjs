@@ -99,12 +99,34 @@ const ENGINE_FILES = {
   'google-mt': 'google-mt.mjs',
 };
 
+/**
+ * 프랑스어는 `: ; ? ! »` 앞과 `«` 뒤를 띄어 쓴다. 일반 띄어쓰기로 두면 좁은 화면에서
+ * 콜론이 줄 첫머리로 떨어지므로 줄바꿈 없는 띄어쓰기(U+00A0)로 바꾼다.
+ * 좁은 것(U+202F)도 U+00A0 으로 맞춘다 — 제목을 자르는 keepLastWords 가 U+00A0 만 지킨다.
+ * 없는 띄어쓰기를 새로 넣지는 않는다 ("10:30" 이나 주소가 깨진다).
+ */
+export function fixSpacing(text, locale) {
+  if (locale !== 'fr') return text;
+  return text.replace(/[ \u202f]+(?=[:;?!»])/g, '\u00a0').replace(/«[ \u202f]+/g, '«\u00a0');
+}
+
+/** 엔진을 불러온다. 어느 엔진이든 번역 결과의 띄어쓰기를 맞춰서 돌려준다. */
 export async function loadEngine(name) {
   const file = ENGINE_FILES[name];
   if (!file) {
     throw new Error(`모르는 엔진입니다: ${name} (가능: ${Object.keys(ENGINE_FILES).join(', ')})`);
   }
-  return import(`./translate-engines/${file}`);
+  const engine = await import(`./translate-engines/${file}`);
+  return {
+    ...engine,
+    async translate(request) {
+      const result = await engine.translate(request);
+      return {
+        ...result,
+        translations: result.translations.map((text) => fixSpacing(text, request.locale)),
+      };
+    },
+  };
 }
 
 export const ENGINE_NAMES = Object.keys(ENGINE_FILES);
