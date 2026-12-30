@@ -25,7 +25,8 @@
 |---|---|---|---|---|
 | `/blugene/brand/hero-family-denim.webp` | 브랜드 이미지 | 1732×870 · 204KB | p.1 `embedded/p01-xref27.png` | 데님 재킷을 입은 보호자가 아이를 안고 옥수수밭과 초원, 물가가 보이는 풍경을 바라보는 장면 (`Hero.imageAlt`) |
 | `/blugene/brand/hero-family-denim-1200.webp` | 브랜드 이미지 | 1200×603 · 123KB | 같음 | 같음 (브랜드 페이지용) |
-| `/blugene/brand/og-cover.jpg` | 브랜드 이미지 | 1200×630 · 150KB | 같음 (중앙 크롭) | 링크 미리보기 전용 (화면 비노출) |
+| `/blugene/brand/og-cover.jpg` | 브랜드 이미지 | 1200×630 · 150KB | 같음 (중앙 크롭) | 블로그 글의 구조화 데이터 전용 (화면 비노출) |
+| `/blugene/brand/share-blugene-denim.jpg` | 브랜드 이미지 | 1200×630 · 136KB | 로고 마크와 `/blugene/garments/*-front.webp` 여섯 장 (`scripts/build-share-image.mjs`) | 링크 미리보기 전용 (화면 비노출) |
 | `/blugene/brand/value-chain.webp` | 개념 이미지 | 784×258 · 59KB | p.12 `embedded/p12-xref184.png` | 원료 작물, 발효 설비, 푸른 원단, 데님을 입은 사람으로 이어지는 가치사슬 개념 이미지 (`Environment.imageAlt`) |
 | `/blugene/brand/cutisbio-wordmark.png` | 브랜드 이미지 | 456×103 · 20KB | p.1 `embedded/p01-xref6.png` | 데이터로만 보관 (현재 화면에서는 기존 `/logo.png` 사용) |
 | `/blugene/technology/four-production-routes.png` | 개념 이미지 | 1191×771 · 160KB | p.2 Figure 1-1 | 원유 · 바이오매스 · 인디고 식물에서 출발하는 네 가지 인디고 합성 경로 도식 (`Technology.routesAlt`) |

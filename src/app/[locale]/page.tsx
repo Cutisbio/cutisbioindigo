@@ -16,7 +16,15 @@ import CertificationLibrary from '@/components/blugene/CertificationLibrary';
 import SectionHeading from '@/components/blugene/SectionHeading';
 import FinalCta from '@/components/blugene/FinalCta';
 
-import { BRAND, CORPORATE_SITE_URL, LOCALES, SITE_URL, canonicalUrl, localeAlternates } from '@/data/blugene/site';
+import {
+  BRAND,
+  CORPORATE_SITE_URL,
+  LOCALES,
+  SITE_URL,
+  canonicalUrl,
+  localeAlternates,
+  sharedOpenGraph,
+} from '@/data/blugene/site';
 import { productSummary } from '@/data/blugene/evidence';
 import { productForms } from '@/data/blugene/shades';
 
@@ -45,7 +53,7 @@ export async function generateMetadata({
     title: { absolute: title },
     description: t('metaDescription'),
     alternates: { canonical: url, languages: localeAlternates('/') },
-    openGraph: { title, description: t('metaDescription'), url, type: 'website' },
+    openGraph: { ...sharedOpenGraph(locale), title, description: t('metaDescription'), url },
   };
 }
 

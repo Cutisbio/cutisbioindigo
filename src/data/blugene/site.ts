@@ -114,6 +114,32 @@ export const CONTENT_UPDATED_AT = '2026-09-06';
 export const FREQUENTLY_UPDATED_PATHS = new Set(['/news']);
 
 /**
+ * 메신저 · 문자 · 이메일에 주소를 보내면 뜨는 대표 이미지 (scripts/build-share-image.mjs 로 만든다).
+ * 앱들이 같은 주소의 그림을 오래 저장해 두므로, 그림을 바꾸면 파일 이름도 바꾼다.
+ */
+const SHARE_IMAGE = {
+  url: '/blugene/brand/share-blugene-denim.jpg',
+  width: 1200,
+  height: 630,
+  type: 'image/jpeg',
+  alt: BRAND.lockup,
+};
+
+/**
+ * 모든 페이지가 공유하는 OpenGraph 값.
+ * Next 는 page 의 openGraph 로 layout 의 openGraph 를 **통째로** 바꾼다. 그래서 page 에서 openGraph 를
+ * 따로 쓰면 대표 이미지가 빠지고, 메신저가 페이지 안의 아무 그림(인증서 등)이나 가져간다 — 여기 값을 펼쳐 넣는다.
+ */
+export function sharedOpenGraph(locale: string) {
+  return {
+    siteName: BRAND.lockup,
+    locale: OG_LOCALES[locale as Locale] ?? OG_LOCALES[DEFAULT_LOCALE],
+    type: 'website' as const,
+    images: [SHARE_IMAGE],
+  };
+}
+
+/**
  * 페이지 메타데이터 생성 헬퍼.
  * canonical · hreflang · OpenGraph URL 을 한 곳에서 만들어 페이지마다 빠뜨리지 않게 한다.
  */
@@ -133,6 +159,6 @@ export function buildPageMetadata({
     title,
     description,
     alternates: { canonical: url, languages: localeAlternates(path) },
-    openGraph: { title, description, url, type: 'website' as const },
+    openGraph: { ...sharedOpenGraph(locale), title, description, url },
   };
 }

@@ -173,6 +173,12 @@
     "height": 630,
     "bytes": 154254
   },
+  "/blugene/brand/share-blugene-denim.jpg": {
+    "source": "scripts/build-share-image.mjs",
+    "width": 1200,
+    "height": 630,
+    "bytes": 139386
+  },
   "/blugene/shades/swatch-A1.png": {
     "source": "Blugene_Website_Brief/assets/catalogue/embedded/p07-xref121.png",
     "width": 193,
