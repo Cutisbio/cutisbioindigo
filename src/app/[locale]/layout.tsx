@@ -11,10 +11,10 @@ import { routing } from '@/i18n/routing';
 import {
   BRAND,
   LOCALES,
-  OG_LOCALES,
   SITE_URL,
   canonicalUrl,
   localeAlternates,
+  sharedOpenGraph,
   type Locale,
 } from '@/data/blugene/site';
 
@@ -56,26 +56,7 @@ export async function generateMetadata({
     },
     // 페이지마다 다른 값(title · description · url)은 각 page.tsx 의 generateMetadata 가
     // buildPageMetadata() 로 지정한다. 여기에는 모든 페이지가 공유하는 값만 둔다.
-    openGraph: {
-      siteName: BRAND.lockup,
-      locale: OG_LOCALES[locale as Locale] ?? 'ko_KR',
-      type: 'website',
-      images: [
-        {
-          // 링크 미리보기 크롤러 호환을 위해 JPEG 를 먼저 둔다
-          url: '/blugene/brand/og-cover.jpg',
-          width: 1200,
-          height: 630,
-          alt: BRAND.lockup,
-        },
-        {
-          url: '/blugene/brand/hero-family-denim-1200.webp',
-          width: 1200,
-          height: 603,
-          alt: BRAND.lockup,
-        },
-      ],
-    },
+    openGraph: sharedOpenGraph(locale),
     twitter: { card: 'summary_large_image' },
     robots: { index: true, follow: true },
   };
